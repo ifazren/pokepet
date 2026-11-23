@@ -17,6 +17,19 @@ PRIMARY="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemo
 MIRROR="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/showdown"
 
 mkdir -p "$SPRITES" "$RUNTIME"
+
+# One run at a time, even when several chats start setup at the same moment: creating a folder is
+# atomic, so only one run gets the lock. A lock older than 15 minutes is a dead run's.
+LOCK="$DATA/setup.lock"
+if ! mkdir "$LOCK" 2>/dev/null; then
+  if [ -n "$(find "$LOCK" -maxdepth 0 -mmin +15 2>/dev/null)" ]; then
+    rmdir "$LOCK" 2>/dev/null; mkdir "$LOCK" 2>/dev/null || { echo "another setup is running"; exit 0; }
+  else
+    echo "another setup is running"; exit 0
+  fi
+fi
+trap 'rmdir "$LOCK" 2>/dev/null' EXIT
+
 rm -f "$DATA/setup.done"
 echo "pokepet setup → $DATA"
 
@@ -26,11 +39,11 @@ while IFS="$(printf '\t')" read -r file path; do
   [ -n "$file" ] || continue
   out="$SPRITES/$file.gif"
   if [ -s "$out" ]; then have=$((have + 1)); continue; fi
-  if curl -fsSL --retry 2 --max-time 60 -o "$out.part" "$PRIMARY/$path.gif" ||
-     curl -fsSL --retry 2 --max-time 60 -o "$out.part" "$MIRROR/$path.gif"; then
-    mv "$out.part" "$out"; got=$((got + 1))
+  if curl -fsSL --retry 2 --max-time 60 -o "$out.$$.part" "$PRIMARY/$path.gif" ||
+     curl -fsSL --retry 2 --max-time 60 -o "$out.$$.part" "$MIRROR/$path.gif"; then
+    mv "$out.$$.part" "$out"; got=$((got + 1))
   else
-    rm -f "$out.part"; failed="$failed $file"
+    rm -f "$out.$$.part"; failed="$failed $file"
   fi
 done < "$HERE/sprites.tsv"
 echo "sprites: $got downloaded, $have already there"
@@ -44,7 +57,10 @@ elif ! command -v npm >/dev/null 2>&1; then
   echo "electron: npm not found — install Node.js (https://nodejs.org), then run /pet setup again"
 else
   echo "electron: installing $ELECTRON_VERSION"
-  (cd "$RUNTIME" && npm install --no-audit --no-fund --no-save "electron@$ELECTRON_VERSION" >/dev/null 2>&1)
+  # the runtime folder gets its own package.json: without one, npm climbs to the nearest parent
+  # that has one (e.g. a package.json in the home folder) and installs there instead
+  [ -f "$RUNTIME/package.json" ] || echo '{ "name": "pokepet-runtime", "private": true }' > "$RUNTIME/package.json"
+  (cd "$RUNTIME" && npm install --prefix "$RUNTIME" --no-audit --no-fund --no-save "electron@$ELECTRON_VERSION" >> "$DATA/npm.log" 2>&1)
   # some npm setups skip Electron's own download step; run it directly when the app is missing
   [ -d "$APP" ] || (cd "$RUNTIME/node_modules/electron" 2>/dev/null && node install.js >/dev/null 2>&1)
   [ -d "$APP" ] && echo "electron: installed" || echo "electron: install failed — run /pet setup again"
