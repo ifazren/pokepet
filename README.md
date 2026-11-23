@@ -95,7 +95,7 @@ Partner keys are the base Pokémon's name in lower case, e.g. `bulbasaur`, `cynd
   - **Rare visitor**: Celebi, Unown, Jirachi, or *Send it away*
   - **Settings**: *Always on top*, *Size* (Small, Normal, Large), *Open with new chats*
   - **Hide** and **Quit pet window**
-- The **Poké Ball 🔥** in the menu bar shows or hides the window on a left-click and opens the same menu on a right-click.
+- The **Poké Ball** in the menu bar shows or hides the window on a left-click and opens the same menu on a right-click.
 
 The window follows you. When you switch to another chat, it shows that chat's pet within about half a second. A menu pick applies to the chat on show, just like typing `/pet …` there.
 

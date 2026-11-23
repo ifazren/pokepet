@@ -91,6 +91,6 @@ Right-click → **Settings**:
 - untick **Always on top** to let other windows cover it
 - untick **Open with new chats**, then bring it back any time with `/pet window on`
 
-Or hide it from the menu and click the Poké Ball 🔥 in the menu bar to show it again.
+Or hide it from the menu and click the Poké Ball in the menu bar to show it again.
 
 ![Gen 3 and Pikachu's line](images/gen3-and-pikachu.png)

@@ -1,7 +1,7 @@
 // The pet's desktop window: a small always-on-top desk-pet window, showing the pet of the chat
 // you have open. Every chat's mod writes its scene to DIR when the app draws that chat
 // (<session>.scene.json) and stamps when it last drew (<session>.seen); this window shows the chat
-// that drew most recently. Left-drag moves it; right-click opens the menu; the menu-bar 🔥 too.
+// that drew most recently. Left-drag moves it; right-click opens the menu; the menu-bar Poké Ball too.
 // A menu pick for the chat on show is written to DIR/request.json, which that chat's mod applies.
 const { app, BrowserWindow, Tray, Menu, nativeImage, screen, ipcMain } = require('electron')
 const fs = require('fs')
@@ -169,14 +169,14 @@ app.whenReady().then(() => {
         ],
       },
       { type: 'separator' },
-      { label: 'Hide (🔥 in the menu bar brings it back)', click: () => win.hide() },
+      { label: 'Hide (the menu-bar Poké Ball brings it back)', click: () => win.hide() },
       { label: 'Quit pet window', click: () => app.quit() },
     ])
   }
   ipcMain.on('menu', () => buildMenu().popup({ window: win }))
 
-  const tray = new Tray(nativeImage.createFromPath(path.join(__dirname, 'trayTemplate.png')))
-  tray.setTitle('🔥')
+  // a full-colour Poké Ball (not a "Template" image, so macOS keeps its colours)
+  const tray = new Tray(nativeImage.createFromPath(path.join(__dirname, 'trayIcon.png')))
   tray.setToolTip('Pokémon pet')
   tray.on('click', () => (win.isVisible() ? win.hide() : win.showInactive()))
   tray.on('right-click', () => tray.popUpContextMenu(buildMenu()))

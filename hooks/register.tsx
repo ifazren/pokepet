@@ -722,7 +722,7 @@ async function applyPet($: EngineInterface, args: string): Promise<string> {
   }
   if (want === 'window off') {
     await $.store.set('window', 'off')
-    return 'Pet window stays off in new chats. Quit the open one from the 🔥 menu-bar icon.'
+    return 'Pet window stays off in new chats. Quit the open one from the menu-bar Poké Ball.'
   }
   if (want === 'random-pokemon') {
     const pick = STARTERS[roll(STARTERS.length)]!
