@@ -1,0 +1,6 @@
+{
+  "name": "pokepet",
+  "description": "pokepet: a Pokémon partner for Claude Code that evolves with your chat's context",
+  "owner": { "name": "ifazren" },
+  "plugins": [{ "name": "pokepet", "source": "./" }]
+}

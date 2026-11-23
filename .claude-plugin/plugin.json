@@ -1,0 +1,9 @@
+{
+  "name": "pokepet",
+  "version": "1.0.0",
+  "description": "A Pokémon partner in a desktop window that evolves as your Claude Code chat fills its context, with an HP bar for your 5-hour limit and a prompt-cache heat sign",
+  "author": { "name": "ifazren" },
+  "license": "MIT",
+  "keywords": ["pet", "pokemon", "context", "status", "mod"],
+  "types": "./types/index.d.ts"
+}
