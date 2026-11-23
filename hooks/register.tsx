@@ -427,6 +427,7 @@ async function noteStatus($: EngineInterface, status: Record<string, unknown>) {
 // The desktop window (../window): every chat writes its scene here when the app draws its pet, and
 // the window shows the chat that drew most recently, i.e. the one you have open.
 const WINDOW_DIR = '/tmp/pokepet'
+const PANE = { id: 'pet', title: 'Pokémon' } as const
 type Layer = { svg: string; left: number; top: number }
 let lastScene = ''
 
@@ -478,13 +479,15 @@ export const register: Register = on => {
     await $.command.register({
       name: 'pet',
       description: 'Pick the pet in the desktop window, its backdrop, or a rare visitor',
-      argumentHint: `${STARTERS.join(' | ')} | random-pokemon | window on|off | setup | ${[...BACKDROP_NAMES, 'random'].join(' | ')} | summon <${RARES.join('|')}|off>`,
+      argumentHint: `${STARTERS.join(' | ')} | random-pokemon | dock | undock | window on|off | setup | ${[...BACKDROP_NAMES, 'random'].join(' | ')} | summon <${RARES.join('|')}|off>`,
     })
-    // the pet moved from a side widget to the band above the input: close a widget an older version opened
-    await $.ui.close({ id: 'pet' }).catch(() => {})
+    const docked = (await $.store.get('dock')) === 'on'
     // first run (or a setup that did not finish): fetch the sprites and the window in the background
     if (!(await isSetUp($)) && (await startSetup($).catch(() => false))) {
       $.ui.toast('pokepet is setting up: downloading sprites and its window. Your pet appears in a minute or two.')
+    } else if (docked) {
+      // unasked, the app seats it only in a wide enough window; /pet dock always does
+      await $.ui.open(PANE).catch(() => {})
     } else if ((await $.store.get('window')) !== 'off') {
       await launchWindow($).catch(() => {})
     }
@@ -586,6 +589,32 @@ export const register: Register = on => {
     return r
   })
 
+  // Docked: the same scene in the Claude app's side panel (`/pet dock`), this chat's own pet.
+  on('ui.render', { component: 'Pane', requestId: PANE.id }, async ($, e) => {
+    try {
+      return await drawPet($, e)
+    } catch (err) {
+      await noteStatus($, { error: String((err as Error)?.stack ?? err).slice(0, 2000) })
+      const { Text } = $.ui.resolve(e)
+      return <Text>The pet could not be drawn: see /tmp/pokepet</Text>
+    }
+  })
+
+  // While docked, the app's right-click menu offers to send the pet back to its desktop window.
+  on('ui.render', { component: 'ContextMenu' }, async ($, e, next) => {
+    if ((await $.store.get('dock').catch(() => undefined)) !== 'on') return next(e)
+    const { Box, Button } = $.ui.resolve(e)
+    const detach = async () => $.ui.toast(await applyPet($, 'undock'))
+    return (
+      <Box flexDirection="column">
+        {await next(e)}
+        <Button key="pokepet-detach" onPress={detach}>
+          Detach pet to desktop window
+        </Button>
+      </Box>
+    )
+  })
+
   // The pet shows only in the desktop window (../window). The band above the input stays empty, but
   // the app asking a chat to draw it is the sign that chat is on screen: the scene is published for
   // the window then.
@@ -660,6 +689,7 @@ async function drawPet($: EngineInterface, e: Parameters<EngineInterface['ui']['
       savedBg: await $.store.get('bg').catch(() => undefined),
       rare: visitor,
       window: await $.store.get('window').catch(() => undefined),
+      dock: await $.store.get('dock').catch(() => undefined),
     }
     void publish(
       $,
@@ -719,6 +749,20 @@ async function applyPet($: EngineInterface, args: string): Promise<string> {
     await $.store.set('window', 'on')
     await launchWindow($).catch(() => {})
     return 'Pet window is on: it shows the pet of the chat you have open.'
+  }
+  if (want === 'dock') {
+    await $.store.set('dock', 'on')
+    const opened = await $.ui.open(PANE)
+    return opened.isPlaced
+      ? 'Your pet is in the Claude side panel now. Right-click → "Detach pet to desktop window" (or /pet undock) brings it back out.'
+      : 'Your pet will sit in the Claude side panel. If it is not showing, type /pet dock in this chat.'
+  }
+  if (want === 'undock') {
+    await $.store.set('dock', 'off')
+    await $.ui.close({ id: PANE.id }).catch(() => {})
+    await $.store.set('window', 'on')
+    await launchWindow($).catch(() => {})
+    return 'Your pet is back in its desktop window.'
   }
   if (want === 'window off') {
     await $.store.set('window', 'off')

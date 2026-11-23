@@ -82,6 +82,8 @@ Everything is under `/pet`:
 | `/pet summon celebi` / `unown` / `jirachi` | Calls a rare visitor into this chat |
 | `/pet summon off` | Sends the visitor away |
 | `/pet window on` / `off` | Whether the window opens with new chats |
+| `/pet dock` | Moves the pet into the Claude app's side panel (each chat shows its own pet there) |
+| `/pet undock` | Sends it back to the desktop window. So does right-click → **Detach pet to desktop window** |
 | `/pet setup` | Runs setup again (missing sprites, Electron) |
 
 Partner keys are the base Pokémon's name in lower case, e.g. `bulbasaur`, `cyndaquil`, `froakie`, `rayquaza`, `typenull`. For Pikachu's line, use `pikachu`.
@@ -96,6 +98,8 @@ Partner keys are the base Pokémon's name in lower case, e.g. `bulbasaur`, `cynd
   - **Settings**: *Always on top*, *Size* (Small, Normal, Large), *Open with new chats*
   - **Hide** and **Quit pet window**
 - The **Poké Ball** in the menu bar shows or hides the window on a left-click and opens the same menu on a right-click.
+
+**Side panel instead:** right-click the window → **Stick to Claude side panel**, or type `/pet dock`. The desktop window steps aside while the pet is docked. To take it back out, right-click in the Claude app → **Detach pet to desktop window**, or type `/pet undock`.
 
 The window follows you. When you switch to another chat, it shows that chat's pet within about half a second. A menu pick applies to the chat on show, just like typing `/pet …` there.
 

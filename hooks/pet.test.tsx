@@ -257,3 +257,38 @@ test('a pick in the desktop window applies to the chat on show, once and only wh
   await clock.advance(900)
   expect(toasts.filter(t => t.includes('partner now'))).toEqual(['Squirtle is your partner now: Squirtle → Wartortle → Blastoise, and Mega Blastoise after a compaction.'])
 })
+
+test('/pet dock puts the pet in the side panel; the right-click menu detaches it', async ($, on) => {
+  const store: Record<string, unknown> = {}
+  const opened: string[] = []
+  const closed: string[] = []
+  const writes = watch(on)
+  on('store.get', (_, e: any) => ({ value: store[e.key] }))
+  on('store.set', (_, e: any) => ((store[e.key] = e.value), { value: undefined }))
+  on('ui.open', (_, e: any) => (opened.push(e.id), { value: { isPlaced: true } }))
+  on('ui.close', (_, e: any) => (closed.push(e.id), { value: undefined }))
+  on('process.run', () => ({ value: { code: 0, stdout: '', stderr: '' } }) as any)
+  on('ui.toast', () => ({ value: undefined }))
+  on('fs.read', () => ({ value: GIF_SVG }))
+
+  const menu = { plugin: 'pokepet', surface: 'desktop', component: 'ContextMenu', props: {} } as const
+  let ui = await $.ui.mount(menu)
+  expect(await ui.find({ type: 'Button' })).toBeUndefined() // not docked: no row
+  await ui.unmount()
+
+  expect((await $.command.run({ command: 'pet', args: 'dock' } as any)).text).toMatch(/side panel/)
+  expect(store.dock).toBe('on')
+  expect(opened).toEqual(['pet'])
+
+  // the panel draws the same scene the window would, and tells the window to step aside
+  const pane = await $.ui.mount({ plugin: 'pokepet', surface: 'desktop', component: 'Pane', requestId: 'pet', props: { title: 'Pokémon', isFocused: false } } as any)
+  expect(await pane.find({ type: 'Svg' })).toBeTruthy()
+  await pane.unmount()
+  expect(JSON.parse(writes['/tmp/pokepet/chat-t.scene.json']!).meta.dock).toBe('on')
+
+  ui = await $.ui.mount(menu)
+  await ui.press({ key: 'pokepet-detach' })
+  await ui.unmount()
+  expect(store.dock).toBe('off')
+  expect(closed).toEqual(['pet'])
+})

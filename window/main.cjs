@@ -169,6 +169,7 @@ app.whenReady().then(() => {
         ],
       },
       { type: 'separator' },
+      { label: 'Stick to Claude side panel', enabled: !!shownId, click: () => request('dock') },
       { label: 'Hide (the menu-bar Poké Ball brings it back)', click: () => win.hide() },
       { label: 'Quit pet window', click: () => app.quit() },
     ])
@@ -182,9 +183,19 @@ app.whenReady().then(() => {
   tray.on('right-click', () => tray.popUpContextMenu(buildMenu()))
 
   let shown = ''
+  let hiddenByDock = false
   function tick(force = false) {
     const n = newest()
     if (!n) return
+    // while the pet sits in the Claude app's side panel, this window steps aside
+    const docked = n.scene.meta?.dock === 'on'
+    if (docked && win.isVisible()) {
+      win.hide()
+      hiddenByDock = true
+    } else if (!docked && hiddenByDock) {
+      win.showInactive()
+      hiddenByDock = false
+    }
     const key = `${n.id}:${n.mtime}:${scale()}`
     if (!force && key === shown) return
     shown = key
