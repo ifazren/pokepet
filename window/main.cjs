@@ -11,7 +11,34 @@ const DIR = '/tmp/pokepet'
 const W = 240
 const SIZES = { Small: 0.75, Normal: 1, Large: 1.4 }
 
-if (!app.requestSingleInstanceLock()) app.exit(0)
+// Electron's own lock lets two windows through when several chats start one in the same instant;
+// making a folder is atomic, so only one window gets DIR/window.lock (a dead window's is taken over).
+function claim() {
+  const lock = path.join(DIR, 'window.lock')
+  const pidFile = path.join(lock, 'pid')
+  fs.mkdirSync(DIR, { recursive: true })
+  for (let i = 0; i < 2; i++) {
+    try {
+      fs.mkdirSync(lock)
+      fs.writeFileSync(pidFile, String(process.pid))
+      app.on('will-quit', () => fs.rmSync(lock, { recursive: true, force: true }))
+      return true
+    } catch {}
+    let pid = NaN
+    try {
+      pid = Number(fs.readFileSync(pidFile, 'utf8'))
+    } catch {}
+    // no pid yet: another window is starting this instant, unless the lock is old and empty
+    if (Number.isNaN(pid) && Date.now() - fs.statSync(lock).mtimeMs < 10_000) return false
+    try {
+      if (pid) process.kill(pid, 0)
+      if (pid) return false // that window is alive
+    } catch {}
+    fs.rmSync(lock, { recursive: true, force: true })
+  }
+  return false
+}
+if (!app.requestSingleInstanceLock() || !claim()) app.exit(0)
 app.dock?.hide()
 
 const prefsFile = () => path.join(app.getPath('userData'), 'window.json')
