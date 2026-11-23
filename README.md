@@ -4,7 +4,7 @@ A Pokémon partner for Claude Code. It lives in a small desktop window, like a d
 
 ![The pet window](docs/images/window.jpg)
 
-**Version 1.1.0** · macOS · Claude Code desktop app or terminal
+**Version 1.1.1** · macOS · Claude Code desktop app or terminal
 
 - [Install](#install)
 - [What you see](#what-you-see)
