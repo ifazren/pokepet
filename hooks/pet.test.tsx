@@ -107,7 +107,7 @@ test('a new session with random saved draws a painted backdrop', async ($, on) =
   // the 1-in-20 rare roll is already taken, so the partner shows every run
   on('state.get', (_, e: any, next: any) => (e.key === 'rareRolled' ? { value: { value: true, version: 1 } } : next(e)))
   on('store.get', (_, e: any) => ({ value: e.key === 'bg' ? 'random' : undefined }))
-  on('command.register', () => ({ value: { command: 'pet' } }))
+  on('command.register', () => ({ value: { command: 'pokepet' } }))
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   const drawn: string[] = []
@@ -157,7 +157,7 @@ test('a saved starter carries into a new session', async ($, on) => {
   // the 1-in-20 rare roll is already taken, so the partner shows every run
   on('state.get', (_, e: any, next: any) => (e.key === 'rareRolled' ? { value: { value: true, version: 1 } } : next(e)))
   on('store.get', (_, e: any) => ({ value: e.key === 'starter' ? 'squirtle' : undefined }))
-  on('command.register', () => ({ value: { command: 'pet' } }))
+  on('command.register', () => ({ value: { command: 'pokepet' } }))
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('fs.read', () => ({ value: GIF_SVG }))
@@ -195,7 +195,7 @@ test('a new session with random-pokemon saved draws a partner from the lines', a
   const writes = watch(on)
   on('state.get', (_, e: any, next: any) => (e.key === 'rareRolled' ? { value: { value: true, version: 1 } } : next(e)))
   on('store.get', (_, e: any) => ({ value: e.key === 'starter' ? 'random' : undefined }))
-  on('command.register', () => ({ value: { command: 'pet' } }))
+  on('command.register', () => ({ value: { command: 'pokepet' } }))
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('ui.toast', () => ({ value: undefined }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
@@ -242,7 +242,7 @@ test('a pick in the desktop window applies to the chat on show, once and only wh
   on('fs.read', (_, e: any) => ({ value: String(e.path).endsWith('request.json') ? JSON.stringify(req) : GIF_SVG }))
   on('fs.write', () => ({ value: undefined }))
   on('session.id', () => ({ value: 'chat-t' }))
-  on('command.register', () => ({ value: { command: 'pet' } }))
+  on('command.register', () => ({ value: { command: 'pokepet' } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('store.get', () => ({ value: undefined }))
   on('store.set', () => ({ value: undefined }))
@@ -258,7 +258,7 @@ test('a pick in the desktop window applies to the chat on show, once and only wh
   expect(toasts.filter(t => t.includes('partner now'))).toEqual(['Squirtle is your partner now: Squirtle → Wartortle → Blastoise, and Mega Blastoise after a compaction.'])
 })
 
-test('/pet dock puts the pet in the side panel; the right-click menu detaches it', async ($, on) => {
+test('/pokepet dock puts the pet in the side panel; the right-click menu detaches it', async ($, on) => {
   const store: Record<string, unknown> = {}
   const opened: string[] = []
   const closed: string[] = []
@@ -276,7 +276,7 @@ test('/pet dock puts the pet in the side panel; the right-click menu detaches it
   expect(await ui.find({ type: 'Button' })).toBeUndefined() // not docked: no row
   await ui.unmount()
 
-  expect((await $.command.run({ command: 'pet', args: 'dock' } as any)).text).toMatch(/side panel/)
+  expect((await $.command.run({ command: 'pokepet', args: 'dock' } as any)).text).toMatch(/side panel/)
   expect(store.dock).toBe('on')
   expect(opened).toEqual(['pet'])
 

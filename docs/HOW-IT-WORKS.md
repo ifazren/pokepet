@@ -67,7 +67,7 @@ The window can't call into Claude Code, so it writes a request file instead:
 { "id": "1795…-k3x9", "session": "<chat on show>", "want": "forest", "at": 1795… }
 ```
 
-Every chat checks `/tmp/pokepet/request.json` every 0.8 s. The chat whose session matches applies `want` exactly as if you had typed `/pet forest` (`applyPet`), once per request id, and only if the request is less than 10 seconds old. The menu's lists come from `/tmp/pokepet/catalog.json`, which each chat writes when it starts.
+Every chat checks `/tmp/pokepet/request.json` every 0.8 s. The chat whose session matches applies `want` exactly as if you had typed `/pokepet forest` (`applyPet`), once per request id, and only if the request is less than 10 seconds old. The menu's lists come from `/tmp/pokepet/catalog.json`, which each chat writes when it starts.
 
 ## Setup
 
@@ -84,7 +84,7 @@ The mod starts setup in the background on the first chat, while `~/.pokepet/setu
 2. Add a line per sprite to `tools/sprites.tsv`: `<file>\t<path>`.
 3. Add each form to `FORMS` (file and drawn height), and the line to `LINES` with its `gen`, applying the special-form rule.
 4. Add the line's key to `Starter` in `types/index.d.ts`.
-5. Run `/pet setup` to fetch the new sprites, then `claude plugin test .` and `claude plugin validate .`.
+5. Run `/pokepet setup` to fetch the new sprites, then `claude plugin test .` and `claude plugin validate .`.
 
 ## Adding a background
 

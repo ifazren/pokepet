@@ -450,7 +450,7 @@ async function launchWindow($: EngineInterface) {
 }
 
 // A pick in the desktop window's menu arrives as DIR/request.json for the chat on show; that
-// chat applies it as if typed after /pet. Only fresh requests count, each once.
+// chat applies it as if typed after /pokepet. Only fresh requests count, each once.
 let lastRequest = ''
 async function takeRequest($: EngineInterface) {
   const raw = await $.fs.read(`${WINDOW_DIR}/request.json`).catch(() => '')
@@ -477,7 +477,7 @@ export const register: Register = on => {
 
   on('session.start', async ($, e, next) => {
     await $.command.register({
-      name: 'pet',
+      name: 'pokepet',
       description: 'Pick the pet in the desktop window, its backdrop, or a rare visitor',
       argumentHint: `${STARTERS.join(' | ')} | random-pokemon | dock | undock | window on|off | setup | ${[...BACKDROP_NAMES, 'random'].join(' | ')} | summon <${RARES.join('|')}|off>`,
     })
@@ -486,7 +486,7 @@ export const register: Register = on => {
     if (!(await isSetUp($)) && (await startSetup($).catch(() => false))) {
       $.ui.toast('pokepet is setting up: downloading sprites and its window. Your pet appears in a minute or two.')
     } else if (docked) {
-      // unasked, the app seats it only in a wide enough window; /pet dock always does
+      // unasked, the app seats it only in a wide enough window; /pokepet dock always does
       await $.ui.open(PANE).catch(() => {})
     } else if ((await $.store.get('window')) !== 'off') {
       await launchWindow($).catch(() => {})
@@ -537,7 +537,7 @@ export const register: Register = on => {
     return next(e)
   })
 
-  on('command.run', { command: 'pet' }, async ($, e) => ({ text: await applyPet($, e.args) }))
+  on('command.run', { command: 'pokepet' }, async ($, e) => ({ text: await applyPet($, e.args) }))
 
   // Cache heat: the main loop's last request, and the lifetime its cache write was given.
   on('turn.step', async function* ($, e, next) {
@@ -589,7 +589,7 @@ export const register: Register = on => {
     return r
   })
 
-  // Docked: the same scene in the Claude app's side panel (`/pet dock`), this chat's own pet.
+  // Docked: the same scene in the Claude app's side panel (`/pokepet dock`), this chat's own pet.
   on('ui.render', { component: 'Pane', requestId: PANE.id }, async ($, e) => {
     try {
       return await drawPet($, e)
@@ -717,7 +717,7 @@ async function drawPet($: EngineInterface, e: Parameters<EngineInterface['ui']['
   }
 }
 
-// What /pet <args> does; the desktop window's menu sends the same words.
+// What /pokepet <args> does; the desktop window's menu sends the same words.
 async function applyPet($: EngineInterface, args: string): Promise<string> {
   const want = args.trim().toLowerCase()
   if (want === 'setup') {
@@ -754,8 +754,8 @@ async function applyPet($: EngineInterface, args: string): Promise<string> {
     await $.store.set('dock', 'on')
     const opened = await $.ui.open(PANE)
     return opened.isPlaced
-      ? 'Your pet is in the Claude side panel now. Right-click → "Detach pet to desktop window" (or /pet undock) brings it back out.'
-      : 'Your pet will sit in the Claude side panel. If it is not showing, type /pet dock in this chat.'
+      ? 'Your pet is in the Claude side panel now. Right-click → "Detach pet to desktop window" (or /pokepet undock) brings it back out.'
+      : 'Your pet will sit in the Claude side panel. If it is not showing, type /pokepet dock in this chat.'
   }
   if (want === 'undock') {
     await $.store.set('dock', 'off')
@@ -790,5 +790,5 @@ async function applyPet($: EngineInterface, args: string): Promise<string> {
     await update($, bg, () => want as Backdrop)
     await $.store.set('bg', want)
   }
-  return want === '' ? 'Your pet is in its desktop window (`/pet window on` if you closed it).' : `Backdrop set to ${want}.`
+  return want === '' ? 'Your pet is in its desktop window (`/pokepet window on` if you closed it).' : `Backdrop set to ${want}.`
 }

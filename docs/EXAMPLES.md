@@ -2,7 +2,7 @@
 
 ## A chat from start to compaction
 
-Partner: Charmander (`/pet charmander`).
+Partner: Charmander (`/pokepet charmander`).
 
 | Moment | What the window shows |
 |---|---|
@@ -16,7 +16,7 @@ Partner: Charmander (`/pet charmander`).
 ## Choosing a partner
 
 ```text
-/pet froakie
+/pokepet froakie
 ```
 
 > Froakie is your partner now: Froakie → Frogadier → Greninja, and Ash-Greninja after a compaction.
@@ -28,7 +28,7 @@ Or right-click the pet → **Pokémon** → **Gen 6** → **Froakie**.
 ## A different partner every chat
 
 ```text
-/pet random-pokemon
+/pokepet random-pokemon
 ```
 
 > A random partner each new chat. This one: Torchic.
@@ -38,7 +38,7 @@ Each new chat greets you with a toast like *"Your partner this chat: Cosmog!"*. 
 ## Legendaries
 
 ```text
-/pet rayquaza
+/pokepet rayquaza
 ```
 
 Rayquaza for the first half of the context, **Mega Rayquaza** from 50%, and the black **Shiny Mega Rayquaza** after a compaction.
@@ -48,7 +48,7 @@ Rayquaza for the first half of the context, **Mega Rayquaza** from 50%, and the 
 Lines that really progress work the same way, with more stages:
 
 ```text
-/pet cosmog
+/pokepet cosmog
 ```
 
 Cosmog → Cosmoem (40%) → Solgaleo (75%) → **Dusk Mane Necrozma** after a compaction.
@@ -56,9 +56,9 @@ Cosmog → Cosmoem (40%) → Solgaleo (75%) → **Dusk Mane Necrozma** after a c
 ## Backgrounds
 
 ```text
-/pet volcano
-/pet random
-/pet none
+/pokepet volcano
+/pokepet random
+/pokepet none
 ```
 
 `random` draws a new painting for each new chat. `none` shows the pet on its own.
@@ -68,10 +68,10 @@ Cosmog → Cosmoem (40%) → Solgaleo (75%) → **Dusk Mane Necrozma** after a c
 They turn up by chance, about one new chat in twenty, with *"A wild Jirachi appeared!"*. To meet one now:
 
 ```text
-/pet summon unown
+/pokepet summon unown
 ```
 
-Unown spells C-L-A-U-D-E as the context fills. Send it away with `/pet summon off`, or by picking any partner.
+Unown spells C-L-A-U-D-E as the context fills. Send it away with `/pokepet summon off`, or by picking any partner.
 
 ![Rare visitors at 5%, 50%, 100% and after a compaction](images/rare-visitors.png)
 
@@ -89,7 +89,7 @@ Right-click → **Settings**:
 
 - **Size → Small** (75%)
 - untick **Always on top** to let other windows cover it
-- untick **Open with new chats**, then bring it back any time with `/pet window on`
+- untick **Open with new chats**, then bring it back any time with `/pokepet window on`
 
 Or hide it from the menu and click the Poké Ball in the menu bar to show it again.
 

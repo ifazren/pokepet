@@ -47,14 +47,14 @@ while IFS="$(printf '\t')" read -r file path; do
   fi
 done < "$HERE/sprites.tsv"
 echo "sprites: $got downloaded, $have already there"
-[ -z "$failed" ] || echo "sprites that failed (run /pet setup again later):$failed"
+[ -z "$failed" ] || echo "sprites that failed (run /pokepet setup again later):$failed"
 
 # 2. Electron for the desktop window (macOS)
 APP="$RUNTIME/node_modules/electron/dist/Electron.app"
 if [ -d "$APP" ]; then
   echo "electron: already installed"
 elif ! command -v npm >/dev/null 2>&1; then
-  echo "electron: npm not found — install Node.js (https://nodejs.org), then run /pet setup again"
+  echo "electron: npm not found — install Node.js (https://nodejs.org), then run /pokepet setup again"
 else
   echo "electron: installing $ELECTRON_VERSION"
   # the runtime folder gets its own package.json: without one, npm climbs to the nearest parent
@@ -63,7 +63,7 @@ else
   (cd "$RUNTIME" && npm install --prefix "$RUNTIME" --no-audit --no-fund --no-save "electron@$ELECTRON_VERSION" >> "$DATA/npm.log" 2>&1)
   # some npm setups skip Electron's own download step; run it directly when the app is missing
   [ -d "$APP" ] || (cd "$RUNTIME/node_modules/electron" 2>/dev/null && node install.js >/dev/null 2>&1)
-  [ -d "$APP" ] && echo "electron: installed" || echo "electron: install failed — run /pet setup again"
+  [ -d "$APP" ] && echo "electron: installed" || echo "electron: install failed — run /pokepet setup again"
 fi
 
 [ -z "$failed" ] && [ -d "$APP" ] && date > "$DATA/setup.done"

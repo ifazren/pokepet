@@ -116,7 +116,7 @@ app.whenReady().then(() => {
     savePrefs()
   })
 
-  // a pick in the menu, for the chat on show: its mod applies it as if typed after /pet
+  // a pick in the menu, for the chat on show: its mod applies it as if typed after /pokepet
   let shownId = null
   const request = want => {
     if (!shownId) return

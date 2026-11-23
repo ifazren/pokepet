@@ -46,7 +46,7 @@ This repository is private. Installing works for people who can read it on GitHu
 
 Open a new chat. The first time, pokepet sets itself up in the background and says so in a toast. It downloads the Pokémon sprites and the window's Electron into `~/.pokepet`, which takes about a minute. The window then opens by itself. Everything after that works offline.
 
-If setup was interrupted, run `/pet setup` to finish it. The log is at `~/.pokepet/setup.log`.
+If setup was interrupted, run `/pokepet setup` to finish it. The log is at `~/.pokepet/setup.log`.
 
 ## What you see
 
@@ -70,21 +70,21 @@ If setup was interrupted, run `/pet setup` to finish it. The log is at `~/.pokep
 
 ## Commands
 
-Everything is under `/pet`:
+Everything is under `/pokepet`:
 
 | Command | Does |
 |---|---|
-| `/pet charmander` (any partner's key) | Picks your partner, here and for new chats |
-| `/pet random-pokemon` | A random partner in each new chat |
-| `/pet forest` (any background) | Picks the background |
-| `/pet random` | A random background in each new chat |
-| `/pet none` | No background |
-| `/pet summon celebi` / `unown` / `jirachi` | Calls a rare visitor into this chat |
-| `/pet summon off` | Sends the visitor away |
-| `/pet window on` / `off` | Whether the window opens with new chats |
-| `/pet dock` | Moves the pet into the Claude app's side panel (each chat shows its own pet there) |
-| `/pet undock` | Sends it back to the desktop window. So does right-click → **Detach pet to desktop window** |
-| `/pet setup` | Runs setup again (missing sprites, Electron) |
+| `/pokepet charmander` (any partner's key) | Picks your partner, here and for new chats |
+| `/pokepet random-pokemon` | A random partner in each new chat |
+| `/pokepet forest` (any background) | Picks the background |
+| `/pokepet random` | A random background in each new chat |
+| `/pokepet none` | No background |
+| `/pokepet summon celebi` / `unown` / `jirachi` | Calls a rare visitor into this chat |
+| `/pokepet summon off` | Sends the visitor away |
+| `/pokepet window on` / `off` | Whether the window opens with new chats |
+| `/pokepet dock` | Moves the pet into the Claude app's side panel (each chat shows its own pet there) |
+| `/pokepet undock` | Sends it back to the desktop window. So does right-click → **Detach pet to desktop window** |
+| `/pokepet setup` | Runs setup again (missing sprites, Electron) |
 
 Partner keys are the base Pokémon's name in lower case, e.g. `bulbasaur`, `cyndaquil`, `froakie`, `rayquaza`, `typenull`. For Pikachu's line, use `pikachu`.
 
@@ -99,9 +99,9 @@ Partner keys are the base Pokémon's name in lower case, e.g. `bulbasaur`, `cynd
   - **Hide** and **Quit pet window**
 - The **Poké Ball** in the menu bar shows or hides the window on a left-click and opens the same menu on a right-click.
 
-**Side panel instead:** right-click the window → **Stick to Claude side panel**, or type `/pet dock`. The desktop window steps aside while the pet is docked. To take it back out, right-click in the Claude app → **Detach pet to desktop window**, or type `/pet undock`.
+**Side panel instead:** right-click the window → **Stick to Claude side panel**, or type `/pokepet dock`. The desktop window steps aside while the pet is docked. To take it back out, right-click in the Claude app → **Detach pet to desktop window**, or type `/pokepet undock`.
 
-The window follows you. When you switch to another chat, it shows that chat's pet within about half a second. A menu pick applies to the chat on show, just like typing `/pet …` there.
+The window follows you. When you switch to another chat, it shows that chat's pet within about half a second. A menu pick applies to the chat on show, just like typing `/pokepet …` there.
 
 ## Partners
 
@@ -131,7 +131,7 @@ In about one new chat in twenty, a rare Pokémon turns up instead of your partne
 - **Unown, the ancient message.** A row of Unown spells **C-L-A-U-D-E**, one letter per sixth of the context. A compaction breaks it into **? ! ?**.
 - **Jirachi, the wish meter.** Seven wish stars light up one by one. It dozes early on, and glows when all seven are lit. A compaction grants the wish, the stars shoot into the sky, and Jirachi turns Shiny.
 
-`/pet summon <name>` calls one any time.
+`/pokepet summon <name>` calls one any time.
 
 ## Backgrounds
 
@@ -159,11 +159,11 @@ pokepet keeps everything on your Mac:
 
 | Symptom | Fix |
 |---|---|
-| No window appears | Run `/pet window on`. If setup never finished, run `/pet setup` and check `~/.pokepet/setup.log` |
-| A Poké Ball instead of a Pokémon | That sprite isn't downloaded yet. Run `/pet setup` |
+| No window appears | Run `/pokepet window on`. If setup never finished, run `/pokepet setup` and check `~/.pokepet/setup.log` |
+| A Poké Ball instead of a Pokémon | That sprite isn't downloaded yet. Run `/pokepet setup` |
 | The window shows another chat | It shows the chat the app drew last. Click into the chat you want |
 | The menu's Pokémon list is empty | The catalog is written when a chat starts. Open a new chat, or run `/reload-plugins` |
-| `electron: npm not found` in the setup log | Install Node.js, then run `/pet setup` |
+| `electron: npm not found` in the setup log | Install Node.js, then run `/pokepet setup` |
 | Something else | Each chat writes `/tmp/pokepet/<session>.status`, which holds the last drawing error, if any |
 
 ## Uninstall
